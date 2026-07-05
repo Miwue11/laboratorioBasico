@@ -1,0 +1,48 @@
+@use "sass:color";
+
+$containers: (
+  "container-1": #f44336,
+  "container-2": #3f51b5,
+  "container-3": #4caf50,
+);
+
+@each $container, $base-color in $containers {
+  .#{$container} {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    margin-bottom: 6px;
+    .base-color {
+      background-color: $base-color;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    @for $i from 1 through 4 {
+      .darken-#{$i} {
+        background-color: color.adjust($base-color, $lightness: -8% * $i);
+      }
+
+      .lighten-#{$i} {
+        background-color: color.adjust($base-color, $lightness: 8% * $i);
+      }
+    }
+  }
+}
+
+.box {
+  width: 62px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 3px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  text-align: center;
+}
+
+.color-box-text {
+  color: white;
+}
